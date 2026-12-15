@@ -3,7 +3,8 @@
 // directory's opengym-media/) would take the state mirror down with them, so both rule files
 // leave that folder out of the cloud backup — and the manifest has to point at them, or neither
 // applies. A device-to-device transfer keeps it. The pairing (opengym-remote.json, the session
-// token for the server) stays out of both: a backup is no place for a credential.
+// token for the server) stays out of both: a backup is no place for a credential. So does what
+// was read from Health Connect (opengym-health.json) and the copy a save leaves beside it.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 
@@ -29,10 +30,11 @@ describe('Android backup rules', () => {
     // An <include> would turn either list into an allowlist and drop everything else.
     expect(legacy).not.toMatch(/<include/)
     expect(modern).not.toMatch(/<include/)
-    // Device transfer takes everything but the pairing and the gym reminder's places.
+    // Device transfer takes everything but the pairing, the gym reminder's places and the
+    // health file (with its next copy, #1694).
     const transfer = modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1] || ''
     expect(transfer).not.toMatch(EXCLUDE)
-    expect(transfer.match(/<exclude/g)).toHaveLength(2)
+    expect(transfer.match(/<exclude/g)).toHaveLength(4)
   })
 
   it('the gym reminder\'s places (#614) never leave the phone: out of every backup and transfer', () => {
@@ -49,6 +51,18 @@ describe('Android backup rules', () => {
     expect(legacy).toMatch(TOKEN)
     expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(TOKEN)
     expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(TOKEN)
+  })
+
+  it('what was read from Health Connect stays on this phone: out of every backup and transfer', () => {
+    // and its next copy, which a save cut short leaves beside it (lib/mobile.js writeJsonFile, #1694)
+    for (const HEALTH of [/<exclude\s+domain="file"\s+path="opengym-health\.json"\s*\/>/, /<exclude\s+domain="file"\s+path="opengym-health\.next\.json"\s*\/>/]) {
+      expect(legacy).toMatch(HEALTH)
+      expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(HEALTH)
+      expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(HEALTH)
+    }
+    // the file name the page writes
+    const js = readFileSync(new URL('./health-sync.js', import.meta.url), 'utf8')
+    expect(js).toMatch(/HEALTH_FILE = 'opengym-health\.json'/)
   })
 
   it('no comment carries a double dash, which breaks the Android build (v1.3.6)', () => {
