@@ -12,20 +12,17 @@ lives in a handful of files, or a mechanical rename that a script can replay.
 | question | answer |
 |---|---|
 | Bundle id / applicationId | `com.hypertrofy.app` |
-| Product id (remove ads) | `hypertrofy_premium_remove_ads` |
+| Product id (remove ads) | dropped in 2026-12: the app is free, with no ads and nothing to buy |
 | Scope of the old name | app, store metadata and server. Docs and website in a later commit |
 | Visual identity | new icon, current dark + lime palette kept |
 | Licence | public fork, AGPL source available, upstream attribution kept |
 | Upstream | still rebased periodically; the rebrand stays in isolated commits |
 
-## The three things that cannot be changed after the first upload
+## The two things that cannot be changed after the first upload
 
 1. **`com.hypertrofy.app`** — the app's identity in both stores, and what deep links, push,
    passkeys, the Android backup folder and the iOS app group hang off.
-2. **`hypertrofy_premium_remove_ads`** — must be created under this name in Play Console and
-   App Store Connect. Renaming later means a new product and a migration for everyone who
-   already bought.
-3. **The Android signing key.** If the account changes, the new APK cannot update over the old
+2. **The Android signing key.** If the account changes, the new APK cannot update over the old
    one. Nothing to do in this repository; it is a store-account decision.
 
 ## What the name touches
@@ -63,7 +60,7 @@ The smallest diff that changes what the stores and the OS see.
 - The widget target keeps its folder name (`HypertrofyWidgets`) for now: renaming it means
   editing the Xcode project by hand, and the name is not user-visible. Revisit on a Mac.
 - Product id: `frontend/src/lib/monetization.js`, its test, `api/purchase.js`,
-  `api/openapi.yaml`, `.env.example` prose.
+  `api/openapi.yaml`, `.env.example` prose. All of it removed in 2026-12 with the monetization.
 - `package.json` names (`opengym-frontend` → `hypertrofy-frontend`), root `package.json`.
 
 Verification: `grep -r ch.duartesantos.opengym` and `grep -r ch.opengym` return only history;
@@ -125,9 +122,8 @@ User-visible exports (CSV, FIT, routine JSON, PNG cards, plan/workout share imag
    upstream attribution.
 2. **Apple app group** — `group.com.hypertrofy.app` has to be registered in the Apple Developer
    portal before the widget builds.
-3. **Store accounts and credentials** — the AdMob app ids are Google's test values, and
-   `POST /api/purchase/validate` answers `501` until the Play service account and the App
-   Store `.p8` key exist.
+3. **Store accounts** — Play Console and App Store Connect entries for `com.hypertrofy.app`, plus
+   the release keystore. There is no AdMob app and no store product to create.
 4. **Screenshots** — manual, after the icon lands.
 5. **JDK / Android SDK and Xcode** — neither is on the current machine; both native builds are
    verified by CI and by a release machine.

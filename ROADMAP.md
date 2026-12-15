@@ -38,15 +38,15 @@ again — but narrower than before, because upstream now builds on some of that 
   serves the app as plain guest mode, and `demoSeed.js` survives only as a fixture for the Stats
   and StructuralBalance tests.
 
-What the port still owns on top of v1.4.4: the AdMob banner and the one-time "remove ads" purchase
-(`hypertrofy_premium_remove_ads`, R$ 34,90), receipt validation server-side, the Settings card. See
-the phases below.
+What the port owns on top of v1.4.4: the ExerciseDB media swap and the rebrand. Monetization was
+dropped in 2026-12, so the AdMob banner, the "remove ads" purchase and the receipt validator are
+gone. See the phases below.
 
 The rename itself — bundle id, product id, icon, and the name in every string — is planned in
 [`docs/REBRAND.md`](docs/REBRAND.md). It runs in three isolated commits so a periodic upstream
 rebase can replay it instead of resolving the same conflicts by hand.
 
-Everything after that — compile, device test, store accounts, ads, release — is ordered in
+Everything after that — compile, device test, store accounts, release — is ordered in
 [`docs/RELEASE.md`](docs/RELEASE.md).
 
 ---

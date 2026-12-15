@@ -216,10 +216,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- AdMob needs the app ID at manifest-merge time, so it comes in as a placeholder
-             filled from local.properties (see app/build.gradle) instead of being committed. -->
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobAppId}" />
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

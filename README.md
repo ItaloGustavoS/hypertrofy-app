@@ -1,26 +1,24 @@
 # Hypertrofy
 
 A gym and body-weight tracker for the phone. Everything lives on the device: no account, no
-backend, no sync server. One banner ad, or a one-time purchase to remove it — that is the whole
-business model.
+backend, no sync server. Free, with no ads, no subscription and nothing to buy.
 
-**Hypertrofy is a fork of [Hypertrofy](https://github.com/DuarteSantos8/Hypertrofy)** by Duarte Santos,
+**Hypertrofy is a fork of [openGym](https://gitlab.com/DuarteSantos8/opengym)** by Duarte Santos,
 which is self-hosted and AGPL-3.0. The training engine, the exercise catalogue and the interface
-are his work; this fork changes how the app is packaged and paid for.
+are his work; this fork changes how the app is packaged, branded and shipped.
 
 ## What this fork changes
 
 | area | change |
 |---|---|
-| **Monetization** | AdMob banner on the main screens, hidden on the workout and Settings screens; a one-time `hypertrofy_premium_remove_ads` purchase removes it for good |
-| **Purchase** | Confirmed by the store's own signed transaction (Google Play Billing / StoreKit 2). There is no server to validate against, and none is needed |
+| **Monetization** | None. The AdMob banner and the one-time "remove ads" purchase were dropped in 2026-12: no ads, no subscription, nothing to buy |
 | **MCP server** | Removed, along with its Nix package and CI jobs |
 | **Admin dashboard** | Screens removed. The admin role, the `/api/admin/*` endpoints and the Coach configuration API stay — they are what a self-hosted instance uses |
 | **Demo build** | Removed. No `VITE_DEMO`, no seeded data, no canned Coach answers |
 | **`api/` dependencies** | Two: `@simplewebauthn/server` and `web-push`. No AI SDK, no HTTP client |
-| **Brand** | New name, icon, bundle id `com.hypertrofy.app`, product id `hypertrofy_premium_remove_ads` |
+| **Brand** | New name, icon, bundle id `com.hypertrofy.app` |
 
-Everything else — plans, routines, the 5,600-exercise catalogue, progression rules, rest timer,
+Everything else — plans, routines, the 1,600-exercise catalogue, progression rules, rest timer,
 measurements, progress photos, the AI Coach, wearables, CSV import/export, the self-hosted
 server — is upstream's, unchanged.
 
@@ -43,9 +41,6 @@ npx cap sync android     # or ios
 The Android and iOS shells need their SDKs: JDK 21 + Android SDK for `./gradlew assembleRelease`,
 macOS + Xcode for the iOS archive. The `android` job in CI builds a debug APK on every push that
 touches `frontend/android`.
-
-Banner ad units and the AdMob app id are per platform and per account; see `.env.example` and
-`frontend/android/local.properties.example`. Unset means no banner at all.
 
 ## Where this is going
 

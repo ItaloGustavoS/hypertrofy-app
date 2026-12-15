@@ -15,7 +15,6 @@ import { effectiveRoutineIds } from './history.js'
 import { NUDGE_COPY, lineIndex, nudgeFor, nudgeMinute, toneOf } from './nudge.js'
 import { excusedOn } from './day-notes.js'
 import { stateJson } from './state-json.js'
-import { PREMIUM_PRODUCT_ID, storePurchaseVerdict } from './monetization.js'
 
 export const MOBILE = import.meta.env.VITE_MOBILE === '1'
 
@@ -489,92 +488,3 @@ async function writeToChosenFolder(state, day) {
 
 // Tests only: forget the cached choice, as a fresh start of the app would.
 export function _resetBackupFolder() { folderState = null; folderPlugin = null; folderListeners.clear() }
-
-/* ------------------------------------------------------------ monetization -- */
-// AdMob banner + the one-time "remove ads" purchase. Mobile shells only: the web build
-// never calls any of this, and every wrapper degrades to false when the plugin is missing,
-// which the UI reads as "not available here" rather than as an error worth showing.
-
-// Ad unit IDs are per platform in AdMob, so they come from two build-time vars. Unset means
-// no banner at all — better than a crash or an empty strip over the content.
-const BANNER_ID = {
-  android: import.meta.env.VITE_ADMOB_BANNER_ID_ANDROID,
-  ios: import.meta.env.VITE_ADMOB_BANNER_ID_IOS,
-}
-
-let adsReady = false   // AdMob initialized AND consent lets us request ads
-let adsInit = null
-
-// Initializing twice is pointless and the consent answer cannot change mid-session, so the
-// first call is cached — including a failure, which is what "no ads on this build" looks like.
-export function initAds() {
-  if (!MOBILE) return Promise.resolve(false)
-  adsInit ||= (async () => {
-    try {
-      const { AdMob } = await import('@capacitor-community/admob')
-      await AdMob.initialize()
-      // UMP consent (required in the EEA). canRequestAds is false until the user answers the
-      // form, and it stays false if the form is unavailable — fail closed, never guess.
-      const info = await AdMob.requestConsentInfo()
-      const consent = info?.status === 'REQUIRED' ? await AdMob.showConsentForm() : info
-      adsReady = !!consent?.canRequestAds
-      return true
-    } catch (e) { return false }
-  })()
-  return adsInit
-}
-
-export async function showBanner(adFree) {
-  if (!MOBILE || !adsReady || adFree === true) return false
-  const adId = BANNER_ID[await nativePlatform()]
-  if (!adId) return false
-  try {
-    const { AdMob, BannerAdSize, BannerAdPosition } = await import('@capacitor-community/admob')
-    await AdMob.showBanner({ adId, adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER })
-    // The banner is a native overlay above the WebView, not part of the page — this class is
-    // what keeps the last row of content from ending up underneath it.
-    document.body.classList.add('has-banner')
-    return true
-  } catch (e) { return false }
-}
-
-export async function hideBanner() {
-  if (!MOBILE) return false
-  document.body.classList.remove('has-banner')
-  try {
-    const { AdMob } = await import('@capacitor-community/admob')
-    await AdMob.hideBanner()
-    return true
-  } catch (e) { return false }
-}
-
-// One-time, non-consumable purchase that sets S.adFree. The transaction the store resolves is
-// the receipt: Play Billing and StoreKit 2 verify it on the device, and this app has no server
-// to ask, so a purchase for our product unlocks on its own.
-export async function purchasePremium() {
-  if (!MOBILE) return { ok: false }
-  try {
-    const { NativePurchases, PURCHASE_TYPE } = await import('@capgo/native-purchases')
-    const tx = await NativePurchases.purchaseProduct({
-      productIdentifier: PREMIUM_PRODUCT_ID,
-      productType: PURCHASE_TYPE.INAPP,
-    })
-    return storePurchaseVerdict(tx, await nativePlatform())
-  } catch (e) { return { ok: false } }
-}
-
-// restorePurchases() replays the store's own sync and returns void, so the entitlements have
-// to be read back with getPurchases() afterwards. One purchase of our product is enough.
-export async function restorePurchases() {
-  if (!MOBILE) return { ok: false }
-  try {
-    const { NativePurchases, PURCHASE_TYPE } = await import('@capgo/native-purchases')
-    await NativePurchases.restorePurchases()
-    const res = await NativePurchases.getPurchases({ productType: PURCHASE_TYPE.INAPP })
-    const platform = await nativePlatform()
-    for (const p of res?.purchases || []) {
-      if (storePurchaseVerdict(p, platform).ok) return { ok: true }
-    }
-    return { ok: false }
-  } catch (e) { return { ok: false } }
-}
