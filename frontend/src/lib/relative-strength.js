@@ -12,7 +12,7 @@ import { isAssisted } from './exercises.js'
 import { entriesForExercise, metricRowsForEntry, workoutAt } from './history.js'
 import { onLifter } from './structuralBalance.js'
 import { isSideSet } from './workout-model.js'
-import { estimate1RM, formulaOf } from './onerm.js'
+import { estimate1RM, oneRmRepsOf, formulaOf } from './onerm.js'
 import { currentDbLoad, workoutAs, isBellEx } from './dumbbells.js'
 
 const DAY = 86400000
@@ -85,7 +85,7 @@ export function relativeSeries(S, exId, { basis = 'e1rm', formula = formulaOf(S)
           // No one-rep max on an assistance machine (issue #232): the load is partly the machine's,
           // so extrapolating 9 reps at 78 kg to a "102 kg 1RM" says you out-lift your own body
           // weight on a machine that is still helping you. It is always the heaviest set there.
-          const y = basis === 'top' || kind.assisted ? load : estimate1RM(load, set.r, formula, set.rir ?? null)
+          const y = basis === 'top' || kind.assisted ? load : estimate1RM(load, oneRmRepsOf(set), formula, set.rir ?? null)
           if (y > best) { best = y; viaHelp = kind.assisted }
         }
       }
