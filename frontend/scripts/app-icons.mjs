@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg.
+ * src/lib/app-icon-variants.js and the barbell in resources/icon.svg.
  *
- * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
+ * The glyph is a few rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
  * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
  * every machine, which the test checks. A variant with `art` (Halloween) is a hand-made SVG
  * instead, drawn by the small renderer below (rect, circle, line, polyline, polygon, one radial
