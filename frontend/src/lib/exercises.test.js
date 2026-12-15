@@ -184,3 +184,73 @@ describe('search with the pt and sv exercise-name packs', async () => {
     }
   })
 })
+
+// One side at a time (v1.4.7): the catalogue says "single arm" and "one arm" about evenly, and
+// "unilateral" is what a physio or a trainer writes. All three are the same question.
+describe('search: single, one and unilateral are the same side', async () => {
+  const { EXDB, searchExercises } = await import('./exercises.js')
+  const { exerciseNameSearchText } = await import('./i18n-core.js')
+  const ids = (q) => searchExercises(EXDB, q).map(e => e.id)
+  const namesOf = (q) => searchExercises(EXDB, q).map(e => exerciseNameSearchText(e))
+
+  it('finds the one-arm rows from "single arm", and the other way round', () => {
+    const one = ids('one arm curl')
+    const single = ids('single arm curl')
+    expect(one.length).toBeGreaterThan(0)
+    expect(single).toEqual(one)
+    expect(namesOf('single arm').some(n => /one arm/.test(n))).toBe(true)
+    expect(namesOf('one arm').some(n => /single arm/.test(n))).toBe(true)
+  })
+
+  it('finds both kinds of one-leg exercise from "unilateral"', () => {
+    const both = ids('unilateral leg')
+    expect(both.length).toBeGreaterThan(0)
+    expect(both).toEqual(expect.arrayContaining(ids('one leg')))
+    expect(both).toEqual(expect.arrayContaining(ids('single leg')))
+  })
+
+  it('reads the hyphenated spelling the same way', () => {
+    expect(ids('single-arm')).toEqual(ids('single arm'))
+    expect(ids('one-leg')).toEqual(ids('one leg'))
+  })
+})
+
+// "one" inside "prone", "peroneal" or the Spanish "elevaciones" is not one arm, and "one" in a
+// description ("hold one dumbbell") is not either: the one-side words only count as words.
+describe('search: the one-side words are whole words', async () => {
+  const { EXDB, searchExercises } = await import('./exercises.js')
+  const { exerciseNameSearchText } = await import('./i18n-core.js')
+  const ONE_SIDE = /(^|[^\p{L}\p{N}])(single|one|unilateral)/u
+  const namesOf = (q) => searchExercises(EXDB, q).map(e => exerciseNameSearchText(e))
+
+  it.each(['unilateral', 'one arm', 'single arm', 'one leg', 'single leg'])(
+    'every "%s" result really says it in the name',
+    (query) => {
+      const names = namesOf(query)
+      expect(names.length).toBeGreaterThan(0)
+      for (const name of names) expect(ONE_SIDE.test(name.toLowerCase()), name).toBe(true)
+    }
+  )
+
+  it('does not answer "unilateral" with the prone exercises', () => {
+    const prone = EXDB.filter(e => /\bprone\b/.test(exerciseNameSearchText(e).toLowerCase()))
+    expect(prone.length).toBeGreaterThan(0)
+    const found = new Set(namesOf('unilateral'))
+    // A prone exercise that also says "single leg" is one side at a time, and belongs there.
+    const onlyProne = prone.filter(e => !ONE_SIDE.test(exerciseNameSearchText(e).toLowerCase()))
+    expect(onlyProne.length).toBeGreaterThan(0)
+    for (const e of onlyProne) expect(found.has(exerciseNameSearchText(e))).toBe(false)
+  })
+
+  it('does not read the Spanish plural ending as "one"', async () => {
+    const { _setLangState } = await import('./i18n-core.js')
+    const es = (await import('../exercise-names/es.js')).default
+    _setLangState('es', {}, null, es)
+    try {
+      const names = namesOf('unilateral')
+      for (const name of names) expect(ONE_SIDE.test(name.toLowerCase()), name).toBe(true)
+    } finally {
+      _setLangState('en', null, null, null)
+    }
+  })
+})

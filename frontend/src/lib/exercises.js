@@ -380,7 +380,10 @@ function corpusOf(e) {
   // a body part and an equipment word would start matching as one.
   // The joined form only counts from the start of a name word, or "thigh" would find "sumo
   // deadlift high pull" through "deadlifthighpull".
-  const entry = { v, s, name, aliases: aliasSnapshot(), ...joinedOf(name), nameWords: name.split(/[\s\-‐-―()/,]+/).filter(Boolean) }
+  // The name and its aliases as one string, so the one-side words can be read as words of their
+  // own there (see WORD_ONLY).
+  const named = normalizeStr([name, ...exerciseAliases(e)].join(' '))
+  const entry = { v, s, name, named, aliases: aliasSnapshot(), ...joinedOf(name), nameWords: name.split(/[\s\-‐-―()/,]+/).filter(Boolean) }
   for (const w of entry.nameWords) VOCAB.add(w)
   corpusCache.set(e, entry)
   return entry
@@ -453,7 +456,16 @@ const SYNONYMS = {
   delt: ['delts', 'shoulder'], lat: ['lats', 'latissimus', 'pulldown'], trap: ['traps', 'shrug'],
   glute: ['glutes', 'gluteus'], calf: ['calf', 'calves'], hip: ['hip'], rope: ['rope'], trx: ['suspension'],
   ring: ['ring', 'suspension'], rings: ['ring', 'suspension'], kettle: ['kettlebell'], dumbel: ['dumbbell'],
+  // One side at a time: the catalogue says "single arm" and "one arm", "single leg" and "one leg"
+  // about evenly, so each finds the other, and "unilateral" finds both (a mail, upstream 1.4.7).
+  single: ['single', 'one'], one: ['one', 'single'], unilateral: ['single', 'one'],
 }
+// The one-side words find their forms only as words of their own (at the start of a word), in the
+// name or an alias: "one" inside "prone", "peroneal" or the Spanish "elevaciones" is not one arm,
+// and neither is "one" in a description's "hold one dumbbell".
+const WORD_ONLY = new Set(['single', 'one', 'unilateral'])
+// A hyphenated one-side query ("single-arm", "one-leg") is read as its words, so it expands too.
+const SPLIT_HYPHEN = /^(single|one)[-‐-―](.+)$/
 
 // The forms a token may take: as typed, the shorthand it stands for, and the singular of a plural
 // ("curls" finds "curl", "raises" finds "raise", "presses" finds "press").
@@ -477,6 +489,11 @@ function formsOfUncached(tok) {
 }
 
 const queryTokens = query => normalizeStr(query || '').split(/\s+/).filter(Boolean)
+  // A hyphenated one-side query is read as its words, so "single-arm" expands like "single arm".
+  .flatMap(tok => {
+    const m = SPLIT_HYPHEN.exec(tok)
+    return m ? [m[1], ...m[2].split(/[-‐-―]+/).filter(Boolean)] : [tok]
+  })
 const SEPARATOR = /[\s\-‐-―]/
 const WORD_CHAR = /[\p{L}\p{N}]/u
 const joinWords = str => str.replace(/[\s\-‐-―]+/g, '')
@@ -504,7 +521,19 @@ function joinedHit(entry, tok) {
 // A token appears in the corpus as typed, or in the name with its spaces and hyphens left out,
 // starting at a word.
 const literalHit = (entry, tok) => entry.s.includes(tok) || (tok.length >= 4 && joinedHit(entry, tok))
-const hits = (entry, tok) => formsOf(tok).some(form => literalHit(entry, form))
+
+function atWordStart(str, needle) {
+  for (let at = str.indexOf(needle); at !== -1; at = str.indexOf(needle, at + 1)) {
+    if (at === 0 || !WORD_CHAR.test(str[at - 1])) return true
+  }
+  return false
+}
+
+// The one-side words count only where they are words in their own right, in the name or an alias.
+// Everything else keeps the substring match, so "press" still finds "bench press".
+const hits = (entry, tok) => (WORD_ONLY.has(tok)
+  ? formsOf(tok).some(form => atWordStart(entry.named, form))
+  : formsOf(tok).some(form => literalHit(entry, form)))
 
 // Every token has to appear in the corpus; a token listed in `fuzzy` may instead be one edit
 // away from a name word.
@@ -578,6 +607,7 @@ function tokenScore(entry, tok, ctx) {
     }
     if (entry.nameWords.includes(form)) best = Math.max(best, 100 - exact)
     else if (c ? entry.nameWords.some(w => c.prefix.has(w)) : entry.nameWords.some(w => w.startsWith(form))) best = Math.max(best, 80 - exact)
+    else if (WORD_ONLY.has(tok)) { if (atWordStart(entry.named, form)) best = Math.max(best, 60 - exact) }
     else if (entry.name.includes(form)) best = Math.max(best, 60 - exact)
     else if (form.length >= 4 && joinedHit(entry, form)) best = Math.max(best, 55 - exact)
     else if (c ? entry.nameWords.some(w => c.near.has(w)) : entry.nameWords.some(w => nearWord(form, w))) best = Math.max(best, 40 - exact)
