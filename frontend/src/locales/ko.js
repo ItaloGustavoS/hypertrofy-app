@@ -1,5 +1,14 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "{0}의 새로운 기능",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "이제 운동은 ExerciseDB에서 옵니다: 처음 열 때 GIF가 내려받아져 휴대폰에 남습니다.",
+  "Free: no ads, no subscription, nothing to buy.": "무료: 광고 없음, 구독 없음, 살 것도 없습니다.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "내려받은 애니메이션은 설정에서 크기를 보여 주며, 지우는 버튼이 있습니다.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "끝난 휴식은 0에서 멈추지 않고 계속 셉니다(+0:23).",
+  "The Health Connect switches stay as you left them after an app update.": "앱을 업데이트해도 Health Connect 스위치는 그대로 유지됩니다.",
+  "What’s new in this version": "이 버전의 새로운 기능",
+  "Hypertrofy {0} is out": "Hypertrofy {0} 나왔습니다",
+  "Update": "업데이트",
   "Same muscle and exercise type. The movement may differ.": "같은 근육과 운동 유형입니다. 동작은 다를 수 있습니다.",
   "Related muscles and exercise type. The movement may differ.": "관련 근육과 같은 운동 유형입니다. 동작은 다를 수 있습니다.",
   "Same muscle, different exercise type. Check suitability.": "같은 근육이지만 운동 유형이 다릅니다. 적합한지 확인하세요.",

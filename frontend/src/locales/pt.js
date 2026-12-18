@@ -1,5 +1,14 @@
 // Portuguese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "Novidades da {0}",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Os exercícios vêm agora do ExerciseDB: na primeira vez que abres um, o GIF é descarregado e fica no telemóvel.",
+  "Free: no ads, no subscription, nothing to buy.": "Grátis: sem anúncios, sem subscrição, nada para comprar.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "As animações descarregadas mostram o tamanho nas Definições, com um botão para as limpar.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "O descanso terminado continua a contar (+0:23) em vez de parar no zero.",
+  "The Health Connect switches stay as you left them after an app update.": "Os interruptores do Health Connect ficam como os deixaste depois de atualizar a app.",
+  "What’s new in this version": "Novidades nesta versão",
+  "Hypertrofy {0} is out": "O Hypertrofy {0} já saiu",
+  "Update": "Atualizar",
   "Same muscle and exercise type. The movement may differ.": "Mesmo músculo e tipo de exercício. O movimento pode variar.",
   "Related muscles and exercise type. The movement may differ.": "Músculos relacionados e mesmo tipo de exercício. O movimento pode variar.",
   "Same muscle, different exercise type. Check suitability.": "Mesmo músculo, tipo de exercício diferente. Verifica se é adequado.",

@@ -1,5 +1,14 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "الجديد في {0}",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "التمارين الآن من ExerciseDB: عند فتح تمرين لأول مرة يُنزَّل ملف GIF ويبقى على الهاتف.",
+  "Free: no ads, no subscription, nothing to buy.": "مجاني: بلا إعلانات ولا اشتراك ولا شيء للشراء.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "تظهر الحركات المنزَّلة بحجمها في الإعدادات، مع زر لمسحها.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "الاستراحة بعد انتهائها تُحسب تصاعديًا (+0:23) بدل التوقف عند الصفر.",
+  "The Health Connect switches stay as you left them after an app update.": "تبقى مفاتيح Health Connect كما تركتها بعد تحديث التطبيق.",
+  "What’s new in this version": "الجديد في هذا الإصدار",
+  "Hypertrofy {0} is out": "صدر Hypertrofy {0}",
+  "Update": "تحديث",
   "Same muscle and exercise type. The movement may differ.": "نفس العضلة ونوع التمرين. قد تختلف الحركة.",
   "Related muscles and exercise type. The movement may differ.": "عضلات مرتبطة ونفس نوع التمرين. قد تختلف الحركة.",
   "Same muscle, different exercise type. Check suitability.": "نفس العضلة ونوع تمرين مختلف. تحقق من الملاءمة.",

@@ -4,6 +4,15 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "New in {0}": "Novidades da {0}",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Os exercícios agora vêm do ExerciseDB: na primeira vez que você abre um, o GIF é baixado e fica no celular.",
+  "Free: no ads, no subscription, nothing to buy.": "Grátis: sem anúncios, sem assinatura, nada para comprar.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "As animações baixadas mostram o tamanho em Ajustes, com um botão para limpá-las.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "O descanso terminado continua contando (+0:23) em vez de parar no zero.",
+  "The Health Connect switches stay as you left them after an app update.": "Os interruptores do Health Connect ficam do jeito que você deixou após atualizar o app.",
+  "What’s new in this version": "Novidades desta versão",
+  "Hypertrofy {0} is out": "O Hypertrofy {0} já saiu",
+  "Update": "Atualizar",
   'Downloaded animations': 'Animações baixadas',
   '{0} MB on this device': '{0} MB neste aparelho',
   'None yet. Each animation downloads the first time you open it.': 'Nenhuma ainda. Cada animação é baixada na primeira vez que você abre.',

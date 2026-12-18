@@ -1,5 +1,14 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "{0} 的新内容",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "动作数据现在来自 ExerciseDB：首次打开时其 GIF 会下载并保留在手机上。",
+  "Free: no ads, no subscription, nothing to buy.": "免费：没有广告，没有订阅，无需购买。",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "已下载的动画会在设置中显示大小，并有清除按钮。",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "休息结束后会继续计时（+0:23），而不是停在零。",
+  "The Health Connect switches stay as you left them after an app update.": "应用更新后，Health Connect 的开关会保持您离开时的状态。",
+  "What’s new in this version": "此版本的新内容",
+  "Hypertrofy {0} is out": "Hypertrofy {0} 已发布",
+  "Update": "更新",
   "Same muscle and exercise type. The movement may differ.": "相同肌群和动作类型。运动方式可能不同。",
   "Related muscles and exercise type. The movement may differ.": "相关肌群和相同动作类型。运动方式可能不同。",
   "Same muscle, different exercise type. Check suitability.": "相同肌群，不同动作类型。请确认是否合适。",

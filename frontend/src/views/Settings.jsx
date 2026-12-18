@@ -38,6 +38,7 @@ import { syncMedia, fetchToStore } from '../lib/media-sync.js'
 import { getMediaStatus, subscribeMediaStatus, pendingRefCount, localOnlyRefCount } from '../lib/media-owed.js'
 import { limitsFrom, fmtMB, MB } from '../lib/media-limits.js'
 import { mediaCacheBytes, clearExerciseMediaCache } from '../lib/exercise-media-cache.js'
+import { openWhatsNew } from '../components/WhatsNew.jsx'
 import { setRestAccent } from '../lib/rest-alert.js'
 import { CUSTOM, accentKey, adjustedIn, applyAccent, cleanHex, inkOn, isGrey } from '../lib/accent.js'
 import { checkForUpdate, downloadAndInstall, fetchChecksum, forgetDownloadedUpdate, RELEASES_PAGE } from '../lib/update.js'
@@ -1138,6 +1139,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           : <Row icon="download" iconTint="var(--green)" title={t('Get the Android app')}
               subtitle={t('Download the APK from GitHub')} accessory="chevron"
               onClick={() => window.open(RELEASES_PAGE, '_blank', 'noopener')} />}
+      </Section>
+      {/* The notes the app showed once after this update (components/WhatsNew.jsx), to read again. */}
+      <Section>
+        <Row icon="sparkles" iconTint="var(--orange)" title={t('What’s new in this version')} accessory="chevron"
+          onClick={() => openWhatsNew()} />
       </Section>
       {/* The F-Droid build has no Wear OS link (it would need Google Play services, which F-Droid
           leaves out): said here rather than having a watch that silently never connects. */}

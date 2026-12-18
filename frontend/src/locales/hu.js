@@ -1,5 +1,14 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "Újdonságok a {0} verzióban",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "A gyakorlatok most az ExerciseDB-ből jönnek: első megnyitáskor a GIF letöltődik és a telefonon marad.",
+  "Free: no ads, no subscription, nothing to buy.": "Ingyenes: nincs reklám, nincs előfizetés, nincs mit megvenni.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "A letöltött animációk a Beállításokban mutatják a méretüket, törlés gombbal.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "A lejárt pihenő tovább számol (+0:23), nem áll meg nullánál.",
+  "The Health Connect switches stay as you left them after an app update.": "A Health Connect kapcsolói az app frissítése után is úgy maradnak, ahogy hagyta őket.",
+  "What’s new in this version": "Újdonságok ebben a verzióban",
+  "Hypertrofy {0} is out": "Megjelent a Hypertrofy {0}",
+  "Update": "Frissítés",
   "Same muscle and exercise type. The movement may differ.": "Azonos izom és gyakorlattípus. A mozgás eltérhet.",
   "Related muscles and exercise type. The movement may differ.": "Kapcsolódó izmok és azonos gyakorlattípus. A mozgás eltérhet.",
   "Same muscle, different exercise type. Check suitability.": "Azonos izom, más gyakorlattípus. Ellenőrizd a megfelelőségét.",

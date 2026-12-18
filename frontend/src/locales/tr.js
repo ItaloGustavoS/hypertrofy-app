@@ -1,5 +1,14 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "{0} sürümündeki yenilikler",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Egzersizler artık ExerciseDB'den geliyor: birini ilk açtığınızda GIF'i indirilir ve telefonda kalır.",
+  "Free: no ads, no subscription, nothing to buy.": "Ücretsiz: reklam yok, abonelik yok, satın alınacak bir şey yok.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "İndirilen animasyonlar boyutunu Ayarlar'da gösterir, temizlemek için bir düğme vardır.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "Biten dinlenme sıfırda durmak yerine saymaya devam eder (+0:23).",
+  "The Health Connect switches stay as you left them after an app update.": "Health Connect anahtarları uygulama güncellendikten sonra da bıraktığınız gibi kalır.",
+  "What’s new in this version": "Bu sürümdeki yenilikler",
+  "Hypertrofy {0} is out": "Hypertrofy {0} çıktı",
+  "Update": "Güncelle",
   "Same muscle and exercise type. The movement may differ.": "Aynı kas ve egzersiz türü. Hareket farklı olabilir.",
   "Related muscles and exercise type. The movement may differ.": "İlgili kaslar ve aynı egzersiz türü. Hareket farklı olabilir.",
   "Same muscle, different exercise type. Check suitability.": "Aynı kas, farklı egzersiz türü. Uygunluğunu kontrol edin.",

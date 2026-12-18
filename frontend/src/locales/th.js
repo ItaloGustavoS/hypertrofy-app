@@ -1,5 +1,14 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "มีอะไรใหม่ใน {0}",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "ท่าออกกำลังกายตอนนี้มาจาก ExerciseDB: ครั้งแรกที่เปิด ท่า GIF จะถูกดาวน์โหลดและเก็บไว้ในมือถือ",
+  "Free: no ads, no subscription, nothing to buy.": "ฟรี: ไม่มีโฆษณา ไม่มีสมาชิกรายเดือน ไม่มีอะไรต้องซื้อ",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "ภาพเคลื่อนไหวที่ดาวน์โหลดแล้วแสดงขนาดในการตั้งค่า พร้อมปุ่มล้างข้อมูล",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "การพักที่หมดเวลาแล้วจะนับต่อไป (+0:23) แทนที่จะหยุดที่ศูนย์",
+  "The Health Connect switches stay as you left them after an app update.": "สวิตช์ Health Connect คงอยู่เหมือนที่คุณตั้งไว้หลังอัปเดตแอป",
+  "What’s new in this version": "มีอะไรใหม่ในเวอร์ชันนี้",
+  "Hypertrofy {0} is out": "Hypertrofy {0} ออกแล้ว",
+  "Update": "อัปเดต",
   "Same muscle and exercise type. The movement may differ.": "กล้ามเนื้อและประเภทการออกกำลังกายเดียวกัน การเคลื่อนไหวอาจต่างกัน",
   "Related muscles and exercise type. The movement may differ.": "กล้ามเนื้อที่เกี่ยวข้องและประเภทการออกกำลังกายเดียวกัน การเคลื่อนไหวอาจต่างกัน",
   "Same muscle, different exercise type. Check suitability.": "กล้ามเนื้อเดียวกัน แต่ประเภทการออกกำลังกายต่างกัน โปรดตรวจสอบความเหมาะสม",

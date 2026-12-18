@@ -1,5 +1,14 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "Nyheter i {0}",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Övningarna kommer nu från ExerciseDB: första gången du öppnar en laddas dess GIF ned och stannar i telefonen.",
+  "Free: no ads, no subscription, nothing to buy.": "Gratis: inga annonser, inget abonnemang, inget att köpa.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "Nedladdade animationer visar sin storlek i Inställningar, med en knapp för att rensa dem.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "En vila som tagit slut räknar vidare (+0:23) i stället för att stanna på noll.",
+  "The Health Connect switches stay as you left them after an app update.": "Health Connect-brytarna står kvar som du lämnade dem efter en appuppdatering.",
+  "What’s new in this version": "Nyheter i den här versionen",
+  "Hypertrofy {0} is out": "Hypertrofy {0} har släppts",
+  "Update": "Uppdatera",
   'Same muscle and exercise type. The movement may differ.': 'Samma muskel och övningstyp. Rörelsen kan skilja sig.',
   'Related muscles and exercise type. The movement may differ.': 'Närliggande muskler och samma övningstyp. Rörelsen kan skilja sig.',
   'Same muscle, different exercise type. Check suitability.': 'Samma muskel, annan övningstyp. Kolla att den passar.',

@@ -1,5 +1,14 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "Нове в {0}",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Вправи тепер з ExerciseDB: під час першого відкриття його GIF завантажується й лишається на телефоні.",
+  "Free: no ads, no subscription, nothing to buy.": "Безкоштовно: без реклами, без підписки, нічого купувати.",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "Завантажені анімації показують розмір у Налаштуваннях, з кнопкою для очищення.",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "Завершений відпочинок продовжує рахувати (+0:23), а не зупиняється на нулі.",
+  "The Health Connect switches stay as you left them after an app update.": "Перемикачі Health Connect залишаються такими, як ви їх залишили після оновлення застосунку.",
+  "What’s new in this version": "Що нового в цій версії",
+  "Hypertrofy {0} is out": "Вийшла Hypertrofy {0}",
+  "Update": "Оновити",
   "Same muscle and exercise type. The movement may differ.": "Той самий м’яз і тип вправи. Рух може відрізнятися.",
   "Related muscles and exercise type. The movement may differ.": "Пов’язані м’язи й той самий тип вправи. Рух може відрізнятися.",
   "Same muscle, different exercise type. Check suitability.": "Той самий м’яз, інший тип вправи. Перевірте, чи вона підходить.",

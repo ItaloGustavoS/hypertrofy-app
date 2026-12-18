@@ -1,4 +1,13 @@
 export default {
+  "New in {0}": "{0} 的新內容",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "動作資料現在來自 ExerciseDB：首次開啟時其 GIF 會下載並留在手機上。",
+  "Free: no ads, no subscription, nothing to buy.": "免費：沒有廣告，沒有訂閱，無需購買。",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "已下載的動畫會在設定中顯示大小，並有清除按鈕。",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "休息結束後會繼續計時（+0:23），而不是停在零。",
+  "The Health Connect switches stay as you left them after an app update.": "應用程式更新後，Health Connect 的開關會保持您離開時的狀態。",
+  "What’s new in this version": "此版本的新內容",
+  "Hypertrofy {0} is out": "Hypertrofy {0} 已推出",
+  "Update": "更新",
   "Same muscle and exercise type. The movement may differ.": "相同肌群與動作類型。運動方式可能不同。",
   "Related muscles and exercise type. The movement may differ.": "相關肌群與相同動作類型。運動方式可能不同。",
   "Same muscle, different exercise type. Check suitability.": "相同肌群，不同動作類型。請確認是否合適。",

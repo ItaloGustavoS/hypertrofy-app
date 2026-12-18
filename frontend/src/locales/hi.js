@@ -1,5 +1,14 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "New in {0}": "{0} में नया",
+  "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "व्यायाम अब ExerciseDB से आते हैं: पहली बार खोलने पर उसका GIF डाउनलोड होकर फ़ोन पर रहता है।",
+  "Free: no ads, no subscription, nothing to buy.": "मुफ़्त: न विज्ञापन, न सदस्यता, खरीदने को कुछ नहीं।",
+  "Downloaded animations show their size in Settings, with a button to clear them.": "डाउनलोड किए गए एनिमेशन सेटिंग्स में अपना आकार दिखाते हैं, मिटाने का बटन भी है।",
+  "A rest that ran out counts on (+0:23) instead of stopping at zero.": "खत्म हुआ आराम शून्य पर रुकने के बजाय आगे गिनता रहता है (+0:23)।",
+  "The Health Connect switches stay as you left them after an app update.": "ऐप अपडेट के बाद भी Health Connect के स्विच वैसे ही रहते हैं जैसे आपने छोड़े थे।",
+  "What’s new in this version": "इस वर्शन में नया",
+  "Hypertrofy {0} is out": "Hypertrofy {0} आ गया है",
+  "Update": "अपडेट",
   "Same muscle and exercise type. The movement may differ.": "समान मांसपेशी और व्यायाम का प्रकार। गति अलग हो सकती है।",
   "Related muscles and exercise type. The movement may differ.": "संबंधित मांसपेशियाँ और समान व्यायाम प्रकार। गति अलग हो सकती है।",
   "Same muscle, different exercise type. Check suitability.": "समान मांसपेशी, अलग व्यायाम प्रकार। उपयुक्तता जाँचें।",
