@@ -4,6 +4,13 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "That routine is gone, so there is nothing to update.": "Essa rotina não existe mais, então não há nada para atualizar.",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "“{0}” mudou enquanto isso em outro dispositivo, então fica como está.",
+  "“{0}” is up to date": "“{0}” está atualizada",
+  "Different from “{0}”": "Diferente de “{0}”",
+  "Keep any of it for next time? This workout stays as you logged it.": "Quer manter alguma coisa para a próxima? Este treino fica do jeito que você salvou.",
+  "Keep {0} change": "Manter {0} mudança",
+  "Keep {0} changes": "Manter {0} mudanças",
   "New in {0}": "Novidades da {0}",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Os exercícios agora vêm do ExerciseDB: na primeira vez que você abre um, o GIF é baixado e fica no celular.",
   "Free: no ads, no subscription, nothing to buy.": "Grátis: sem anúncios, sem assinatura, nada para comprar.",

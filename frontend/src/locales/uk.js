@@ -1,5 +1,16 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "У сьогоднішньому порядку",
+  "{0}: {1} → {2} sets": "{0}: підходи {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: повторення {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "Цієї програми вже немає, тож оновлювати нічого.",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "«{0}» тим часом змінили на іншому пристрої, тому вона лишається як є.",
+  "“{0}” is up to date": "«{0}» актуальна",
+  "Different from “{0}”": "Не так, як у «{0}»",
+  "Keep any of it for next time? This workout stays as you logged it.": "Залишити щось на наступний раз? Це тренування лишиться таким, як ви його записали.",
+  "Keep {0} change": "Залишити {0} зміну",
+  "Keep {0} changes": { one: "Залишити {0} зміну", few: "Залишити {0} зміни", many: "Залишити {0} змін", other: "Залишити {0} зміни" },
   "New in {0}": "Нове в {0}",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Вправи тепер з ExerciseDB: під час першого відкриття його GIF завантажується й лишається на телефоні.",
   "Free: no ads, no subscription, nothing to buy.": "Безкоштовно: без реклами, без підписки, нічого купувати.",

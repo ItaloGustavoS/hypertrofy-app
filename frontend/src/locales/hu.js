@@ -1,5 +1,16 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "A mai sorrendben",
+  "{0}: {1} → {2} sets": "{0}: sorozatok {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: ismétlések {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "Ez a rutin már nincs meg, így nincs mit frissíteni.",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "A(z) „{0}” közben egy másik eszközön megváltozott, ezért marad, ahogy van.",
+  "“{0}” is up to date": "A(z) „{0}” naprakész",
+  "Different from “{0}”": "Eltér ettől: „{0}”",
+  "Keep any of it for next time? This workout stays as you logged it.": "Megtartasz belőle valamit a következő alkalomra? Ez az edzés úgy marad, ahogy rögzítetted.",
+  "Keep {0} change": "{0} módosítás megtartása",
+  "Keep {0} changes": "{0} módosítás megtartása",
   "New in {0}": "Újdonságok a {0} verzióban",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "A gyakorlatok most az ExerciseDB-ből jönnek: első megnyitáskor a GIF letöltődik és a telefonon marad.",
   "Free: no ads, no subscription, nothing to buy.": "Ingyenes: nincs reklám, nincs előfizetés, nincs mit megvenni.",

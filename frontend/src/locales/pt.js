@@ -1,5 +1,16 @@
 // Portuguese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "Pela ordem de hoje",
+  "{0}: {1} → {2} sets": "{0}: séries {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: repetições {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "Essa rotina já não existe, por isso não há nada para atualizar.",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "«{0}» mudou entretanto noutro dispositivo, por isso fica como está.",
+  "“{0}” is up to date": "«{0}» está atualizada",
+  "Different from “{0}”": "Diferente de «{0}»",
+  "Keep any of it for next time? This workout stays as you logged it.": "Queres guardar alguma coisa para a próxima? Este treino fica tal como o registaste.",
+  "Keep {0} change": "Guardar {0} alteração",
+  "Keep {0} changes": "Guardar {0} alterações",
   "New in {0}": "Novidades da {0}",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "Os exercícios vêm agora do ExerciseDB: na primeira vez que abres um, o GIF é descarregado e fica no telemóvel.",
   "Free: no ads, no subscription, nothing to buy.": "Grátis: sem anúncios, sem subscrição, nada para comprar.",

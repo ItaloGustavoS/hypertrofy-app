@@ -7,7 +7,7 @@ import { activeProfile, exAvailable, ALL_EQUIPMENT, newProfile, profileEquipment
 import { activeGym, gymsOf, gymLabel, copyInventory, gymHasStack } from './lib/gym-inventory.js'
 import { autoGymHere } from './lib/gym-auto.js'
 import { fmtDate, fmtDateRange, fmtNum, fmtPlate, exerciseNameText, fmtVol, fmtDur, durPart, todayISO, isoOf, uid, exCount, routineCount, setsWorkCount, DAYN, DAYS, weekOrder, weekStartOf, weekDayOffset, MONTHS_LONG, ACCENTS } from './lib/format.js'
-import { lastEntryFor, bestWeightFor, bestWeightForEntry, buildSets, effectiveRoutineIds, workoutDay, workoutVolume, sessionVolume, countsWarmups, setsDone, setsDoneActive, setUnitsTotal, lastBW, sessionSections, setLabel, defaultConfig, pickedExerciseConfig, cleanupSg, modeOf, effortOf, EFFORT, capEffort, stepEffort, isBw, isPerSide, sideReps, workSetsDone, applyIntensifierPlan, MAX_PLANNED_WARMUPS, NOTE_MAX } from './lib/history.js'
+import { lastEntryFor, bestWeightFor, bestWeightForEntry, buildSets, effectiveRoutineIds, workoutDay, workoutVolume, sessionVolume, countsWarmups, setsDone, setsDoneActive, setUnitsTotal, lastBW, sessionSections, setLabel, defaultConfig, pickedExerciseConfig, cleanupSg, modeOf, effortOf, EFFORT, capEffort, stepEffort, isBw, isPerSide, sideReps, workSetsDone, applyIntensifierPlan, MAX_PLANNED_WARMUPS, NOTE_MAX, fmtSec } from './lib/history.js'
 import { usesBar, hasBarOverride, isNoBar, barTypeWeight, ownBarDefault, barPicks, withBarDefault, withStandardBars, defaultBarWeight, BAR_TYPES } from './lib/bar.js'
 import { PLATE_SIZES, pairsOf, ownsPlates, withPlatePairs, withStandardPlates, withLoadKind, loadKindFor, baseWeightFor, dropGrid } from './lib/plates.js'
 import { toScale, rirOf, EFFORT_PRESETS, effortColor } from './lib/effort.js'
@@ -34,7 +34,7 @@ import { REST_MAX, fmtRest, restWheelValue } from './lib/duration.js'
 import Icon from './components/Icon.jsx'
 import { SeasonDeco } from './components/Seasonal.jsx'
 import { useNfcSupported, nfcExerciseSheet } from './components/Nfc.jsx'
-import { Button, Slider, Switch, Segmented, SelectRow, Row, TextField, NumberField, MultiSelectRow } from './components/ui.jsx'
+import { Button, Slider, Switch, Segmented, SelectRow, Row, TextField, NumberField, MultiSelectRow, Check } from './components/ui.jsx'
 import { glyphOf, GLYPH_GROUPS, DEFAULT_GLYPH } from './lib/glyphs.js'
 import BodyMap from './components/BodyMap.jsx'
 import MuscleExplorer from './components/MuscleExplorer.jsx'
@@ -69,7 +69,9 @@ import { refillAfter } from './lib/rotation.js'
 import { isWarmupRow, hasCompletedWork } from './lib/workout-model.js'
 import { ownExerciseRest } from './lib/supersetFlow.js'
 import { entryTimes } from './lib/exercise-time.js'
-import { saveSessionAsRoutine, routineFromSession, routineAdditions, addToRoutine } from './lib/session-routines.js'
+import { saveSessionAsRoutine, routineFromSession, routineAdditions, addToRoutine, slotFromEntry } from './lib/session-routines.js'
+import { routineOffers, applyRoutineOffer, offersMoreThanAdditions } from './lib/routine-update.js'
+import { replaceSlotExercise } from './lib/routines.js'
 import { shareRoutineSheet } from './components/RoutineShare.jsx'
 import { youtubeSearchUrl } from './lib/youtube.js'
 import { openExternal } from './components/CustomMedia.jsx'
@@ -80,7 +82,7 @@ import { warmupModeOf, ownRowsOf } from './lib/warmup-ramp.js'
 import { useSheetKeyboard, useRevealActiveChip, tappable } from './lib/use-sheet-keyboard.js'
 import { useAutoMore } from './lib/use-auto-more.js'
 import { isFav, toggleFav, sortFavouritesFirst, sortYoursFirst } from './lib/favourites.js'
-import { buildSessionEntries, buildPlannedEntry, buildSessionEntry, plannedConfigOf } from './lib/session-start.js'
+import { buildSessionEntries, buildPlannedEntry, buildSessionEntry, plannedConfigOf, startsFromLast } from './lib/session-start.js'
 import { finishCompare, finishCardio } from './lib/finish-compare.js'
 import { workoutFit, fitFileName } from './lib/fit-export.js'
 import { joinSessionNoProg } from './lib/session-noprog.js'
@@ -4014,7 +4016,85 @@ function KeepInRoutine({ additions }) {
   </div>
 }
 
-function FinishSummary({ w, prs, e1prs = [], additions = [], close }) {
+// "Update <routine>" (#1705): a workout started from a routine that ended up different from it
+// offers the differences to that routine (lib/routine-update.js). Every part is ticked and can be
+// unticked; "Not now" or leaving the summary changes nothing, and the workout stays as logged.
+const exNameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : id)
+function routineChangeLine(st, c) {
+  if (c.kind === 'swap') return t('Swap {0} for {1}', exNameOf(c.from), exNameOf(c.to))
+  if (c.kind === 'remove') return t('Drop {0}', exNameOf(c.id))
+  if (c.kind === 'add') return t('Add {0}', exNameOf(c.id))
+  if (c.kind === 'order') return t('Do them in today’s order')
+  if (c.kind === 'sets') return t('{0}: {1} → {2} sets', exNameOf(c.id), c.from, c.to)
+  if (c.kind === 'weight') {
+    const w = v => fmtNum(shownWeight(st, c.id, v)) + ' ' + exUnitOf(st, c.id)
+    return t('{0}: {1} → {2}', exNameOf(c.id), w(c.from), w(c.to))
+  }
+  if (c.to.sec != null) return t('{0}: {1} → {2}', exNameOf(c.id), fmtSec(c.from.sec || 0), fmtSec(c.to.sec))
+  const reps = p => (p.repsMin ? `${p.repsMin}–${p.reps}` : String(p.reps ?? '–'))
+  return t('{0}: {1} → {2} reps', exNameOf(c.id), reps(c.from), reps(c.to))
+}
+// A swap takes over the slot the way a planned backup does in a session when it is one of the
+// slot's backups (the old exercise becomes the first backup), else the way the editor's Replace
+// does. `s` is the store draft, with this workout already saved: the swapped-in exercise's weight
+// comes from its own history, today included.
+const offerSwap = (s, rid) => (slot, id) => (Array.isArray(slot.subs) && slot.subs.includes(id)
+  ? backupSlotConfig(slot, id, s, rid, x => !!EXIDX[x])
+  : replaceSlotExercise(slot, id, s, rid))
+
+function UpdateRoutine({ offers }) {
+  const st = useStore(s => s.S)
+  const [picked, setPicked] = useState(() => Object.fromEntries((offers || []).map(o => [o.routineId, o.changes.map(c => c.key)])))
+  const [shut, setShut] = useState({})
+  if (!offers?.length) return null
+  const toggle = (rid, key) => setPicked(p => ({ ...p, [rid]: p[rid].includes(key) ? p[rid].filter(k => k !== key) : [...p[rid], key] }))
+  const keep = o => {
+    const keys = picked[o.routineId] || []
+    let applied = null, gone = false, before = null, after = null
+    update(s => {
+      const r = s.routines.find(x => x.id === o.routineId)
+      if (!r) { gone = true; return }
+      before = JSON.parse(JSON.stringify(r.ex))
+      applied = applyRoutineOffer(r, o, keys, { swapSlot: offerSwap(s, r.id) })
+      if (applied) after = JSON.stringify(r.ex)
+    })
+    if (gone || !applied) {
+      ui().toast(gone ? t('That routine is gone, so there is nothing to update.') : t('“{0}” changed on another device meanwhile, so it stays as it is.', o.name))
+      setShut(x => ({ ...x, [o.routineId]: 'gone' }))
+      return
+    }
+    setShut(x => ({ ...x, [o.routineId]: 'done' }))
+    // Undo puts the exercises back, as long as nothing has changed them since.
+    ui().toast(t('Routine updated'), { action: t('Undo'), onAction: () => update(s => {
+      const r = s.routines.find(x => x.id === o.routineId)
+      if (r && JSON.stringify(r.ex) === after) r.ex = before
+    }) })
+  }
+  return <div style={{ textAlign: 'start', marginBottom: 14 }} data-update-routine>
+    {offers.map(o => {
+      if (shut[o.routineId] === 'gone') return null
+      if (shut[o.routineId] === 'done') return <div key={o.routineId} className="small accent row" style={{ gap: 6, marginBottom: 8 }}><Icon name="checkCircle" /><span>{t('“{0}” is up to date', o.name)}</span></div>
+      const on = picked[o.routineId] || []
+      return <div key={o.routineId} style={{ marginBottom: 10 }} data-offer={o.routineId}>
+        <h4 className="sec">{t('Different from “{0}”', o.name)}</h4>
+        <div className="small dim" style={{ marginBottom: 6 }}>{t('Keep any of it for next time? This workout stays as you logged it.')}</div>
+        <div className="list">{o.changes.map(c => {
+          const line = routineChangeLine(st, c)
+          return <div key={c.key} className="item" data-change={c.key}>
+            <span className="grow">{line}</span>
+            <Check checked={on.includes(c.key)} onChange={() => toggle(o.routineId, c.key)} label={line} />
+          </div>
+        })}</div>
+        <div className="row" style={{ gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+          <Button variant="tinted" icon="check" disabled={!on.length} onClick={() => keep(o)}>{tn('Keep {0} change', 'Keep {0} changes', on.length)}</Button>
+          <Button variant="ghost" onClick={() => setShut(x => ({ ...x, [o.routineId]: 'gone' }))}>{t('Not now')}</Button>
+        </div>
+      </div>
+    })}
+  </div>
+}
+
+function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close }) {
   const st = useStore(s => s.S)
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
@@ -4045,6 +4125,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], close }) {
     <div style={{ height: 14 }} />
     <LastAndNext st={st} w={w} />
     <CardioDone st={st} w={w} />
+    <UpdateRoutine offers={offers} />
     <KeepInRoutine additions={additions} />
     {/* The moment for a progress photo or the clip of a set: the workout is already saved, so
         what is added here goes straight onto its record. */}
@@ -4143,5 +4224,10 @@ function doFinishWorkout() {
   // into s.active, which is gone. What it held is not logged, like any set left unchecked.
   useUI.getState().stopWork()
   beep(snd(), 880, 0.15); beep(snd(), 1100, 0.15, 0.18); beep(snd(), 1320, 0.3, 0.36)
-  ui().openSheet(close => <FinishSummary w={shown} prs={prs} e1prs={e1prs} additions={additions} close={close} />, { kind: 'center', locked: true, wide: true })
+  // What differs from the routines it was started from (#1705), read against the routines as
+  // finishing left them. A routine offered there takes its additions along, so "New in this
+  // workout" leaves that routine out.
+  const offers = past ? [] : routineOffers(A, S().routines, { fromLast: startsFromLast(st), addedSlot: slotFromEntry }).filter(offersMoreThanAdditions)
+  const kept = additions.filter(a => !offers.some(o => o.routineId === a.routineId))
+  ui().openSheet(close => <FinishSummary w={shown} prs={prs} e1prs={e1prs} additions={kept} offers={offers} close={close} />, { kind: 'center', locked: true, wide: true })
 }

@@ -1,5 +1,16 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "按今天的顺序",
+  "{0}: {1} → {2} sets": "{0}：组数 {1} → {2}",
+  "{0}: {1} → {2}": "{0}：{1} → {2}",
+  "{0}: {1} → {2} reps": "{0}：次数 {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "这个训练日已经不在了，没什么可更新的。",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "「{0}」在这期间已在另一台设备上更改，所以保持不变。",
+  "“{0}” is up to date": "「{0}」已是最新",
+  "Different from “{0}”": "和「{0}」不一样",
+  "Keep any of it for next time? This workout stays as you logged it.": "要把哪些留到下次吗？这次训练会按你记录的样子保留。",
+  "Keep {0} change": "保留 {0} 项更改",
+  "Keep {0} changes": "保留 {0} 项更改",
   "New in {0}": "{0} 的新内容",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "动作数据现在来自 ExerciseDB：首次打开时其 GIF 会下载并保留在手机上。",
   "Free: no ads, no subscription, nothing to buy.": "免费：没有广告，没有订阅，无需购买。",

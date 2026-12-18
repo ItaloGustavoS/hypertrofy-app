@@ -1,5 +1,16 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "بترتيب اليوم",
+  "{0}: {1} → {2} sets": "{0}: المجموعات {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: التكرارات {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "هذا الروتين لم يعد موجودًا، فلا شيء لتحديثه.",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "تغيّر «{0}» على جهاز آخر في الأثناء، فسيبقى كما هو.",
+  "“{0}” is up to date": "«{0}» محدَّث",
+  "Different from “{0}”": "مختلف عن «{0}»",
+  "Keep any of it for next time? This workout stays as you logged it.": "هل تحتفظ بشيء من هذا للمرة القادمة؟ يبقى هذا التمرين كما سجّلته.",
+  "Keep {0} change": "احتفظ بـ {0} تغيير",
+  "Keep {0} changes": "احتفظ بـ {0} تغييرات",
   "New in {0}": "الجديد في {0}",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "التمارين الآن من ExerciseDB: عند فتح تمرين لأول مرة يُنزَّل ملف GIF ويبقى على الهاتف.",
   "Free: no ads, no subscription, nothing to buy.": "مجاني: بلا إعلانات ولا اشتراك ولا شيء للشراء.",

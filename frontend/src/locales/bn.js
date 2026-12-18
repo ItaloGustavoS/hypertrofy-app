@@ -1,5 +1,16 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "আজকের ক্রমে করুন",
+  "{0}: {1} → {2} sets": "{0}: সেট {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: রেপ {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "রুটিনটি আর নেই, তাই আপডেট করার কিছু নেই।",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "“{0}” এর মধ্যে অন্য ডিভাইসে বদলেছে, তাই যেমন আছে তেমনই থাকবে।",
+  "“{0}” is up to date": "“{0}” এখন হালনাগাদ",
+  "Different from “{0}”": "“{0}” থেকে আলাদা",
+  "Keep any of it for next time? This workout stays as you logged it.": "এর কিছু পরের বারের জন্য রাখবেন? এই ওয়ার্কআউট যেমন লগ করেছেন তেমনই থাকবে।",
+  "Keep {0} change": "{0}টি পরিবর্তন রাখুন",
+  "Keep {0} changes": "{0}টি পরিবর্তন রাখুন",
   "New in {0}": "{0}-এ নতুন",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "ব্যায়াম এখন ExerciseDB থেকে: কোনোটি প্রথমবার খুললেই তার GIF ডাউনলোড হয়ে ফোনে থেকে যায়।",
   "Free: no ads, no subscription, nothing to buy.": "বিনামূল্যে: বিজ্ঞাপন নেই, সাবস্ক্রিপশন নেই, কিনতে কিছু নেই।",

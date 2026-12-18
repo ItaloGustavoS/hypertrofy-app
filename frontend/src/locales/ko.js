@@ -1,5 +1,16 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "오늘 순서대로",
+  "{0}: {1} → {2} sets": "{0}: 세트 {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: 반복 {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "그 루틴은 이제 없어서 업데이트할 게 없어요.",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "그사이 다른 기기에서 “{0}”이(가) 바뀌어서 그대로 둘게요.",
+  "“{0}” is up to date": "“{0}” 최신 상태예요",
+  "Different from “{0}”": "“{0}”와(과) 달라요",
+  "Keep any of it for next time? This workout stays as you logged it.": "다음에도 쓰고 싶은 게 있나요? 이번 운동은 기록한 그대로 남아요.",
+  "Keep {0} change": "변경 {0}개 유지",
+  "Keep {0} changes": "변경 {0}개 유지",
   "New in {0}": "{0}의 새로운 기능",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "이제 운동은 ExerciseDB에서 옵니다: 처음 열 때 GIF가 내려받아져 휴대폰에 남습니다.",
   "Free: no ads, no subscription, nothing to buy.": "무료: 광고 없음, 구독 없음, 살 것도 없습니다.",

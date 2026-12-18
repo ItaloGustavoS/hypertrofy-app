@@ -1,5 +1,16 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "आज के क्रम में करें",
+  "{0}: {1} → {2} sets": "{0}: सेट {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: रेप्स {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "यह रूटीन अब नहीं है, इसलिए अपडेट करने को कुछ नहीं।",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "“{0}” इस बीच किसी दूसरे डिवाइस पर बदल गया, इसलिए यह जैसा है वैसा ही रहेगा।",
+  "“{0}” is up to date": "“{0}” अप टू डेट है",
+  "Different from “{0}”": "“{0}” से अलग",
+  "Keep any of it for next time? This workout stays as you logged it.": "इसमें से कुछ अगली बार के लिए रखें? यह वर्कआउट वैसा ही रहेगा जैसा आपने लॉग किया।",
+  "Keep {0} change": "{0} बदलाव रखें",
+  "Keep {0} changes": "{0} बदलाव रखें",
   "New in {0}": "{0} में नया",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "व्यायाम अब ExerciseDB से आते हैं: पहली बार खोलने पर उसका GIF डाउनलोड होकर फ़ोन पर रहता है।",
   "Free: no ads, no subscription, nothing to buy.": "मुफ़्त: न विज्ञापन, न सदस्यता, खरीदने को कुछ नहीं।",

@@ -1,5 +1,16 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Do them in today’s order": "ทำตามลำดับของวันนี้",
+  "{0}: {1} → {2} sets": "{0}: เซ็ต {1} → {2}",
+  "{0}: {1} → {2}": "{0}: {1} → {2}",
+  "{0}: {1} → {2} reps": "{0}: ครั้ง {1} → {2}",
+  "That routine is gone, so there is nothing to update.": "รูทีนนั้นไม่มีแล้ว จึงไม่มีอะไรให้อัปเดต",
+  "“{0}” changed on another device meanwhile, so it stays as it is.": "“{0}” ถูกเปลี่ยนบนอุปกรณ์อื่นระหว่างนี้ เลยคงไว้แบบเดิม",
+  "“{0}” is up to date": "“{0}” อัปเดตแล้ว",
+  "Different from “{0}”": "ต่างจาก “{0}”",
+  "Keep any of it for next time? This workout stays as you logged it.": "เก็บบางอย่างไว้ใช้ครั้งหน้าไหม? การฝึกนี้ยังคงเป็นแบบที่คุณบันทึกไว้",
+  "Keep {0} change": "เก็บ {0} การเปลี่ยนแปลง",
+  "Keep {0} changes": "เก็บ {0} การเปลี่ยนแปลง",
   "New in {0}": "มีอะไรใหม่ใน {0}",
   "Exercises now come from ExerciseDB: the first time you open one its GIF downloads and stays on the phone.": "ท่าออกกำลังกายตอนนี้มาจาก ExerciseDB: ครั้งแรกที่เปิด ท่า GIF จะถูกดาวน์โหลดและเก็บไว้ในมือถือ",
   "Free: no ads, no subscription, nothing to buy.": "ฟรี: ไม่มีโฆษณา ไม่มีสมาชิกรายเดือน ไม่มีอะไรต้องซื้อ",
