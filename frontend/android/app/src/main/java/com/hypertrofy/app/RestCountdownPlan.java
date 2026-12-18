@@ -54,4 +54,58 @@ final class RestCountdownPlan {
     static long clockSeconds(long leftMs) {
         return (Math.max(0, leftMs) + 999) / 1000;
     }
+
+    /**
+     * How far apart the page's end and the alarm's end may be and still be the one rest (#1007).
+     * Both come from the same endsAt, but a WebView thawing after a freeze reads its clock late.
+     */
+    static final long SAME_END_MS = 2_000;
+
+    /**
+     * Whether an end already rang (`rang`, 0 for none) covers `at`: the page played the tone on
+     * screen and the alarm for that rest arrives, or the other way round. Exactly the same end
+     * between two native callers, since a chain of holds rings its cues seconds apart.
+     */
+    static boolean alreadyRang(long at, long rang, boolean nearEnough) {
+        if (at <= 0 || rang <= 0) return false;
+        return nearEnough ? Math.abs(at - rang) <= SAME_END_MS : at == rang;
+    }
+
+    /**
+     * Which end rang last and who rang it: one alert per end (#1007). Plain state so the order of
+     * the native countdown, the exact alarm and the page can be tested; RestAlert holds the one
+     * instance and calls it under its lock.
+     */
+    static final class EndLedger {
+        long firedFor;
+        boolean byPage;
+
+        /**
+         * A native caller (the countdown or the alarm) reached `at`: true when it rings the end.
+         * With the app on screen the page rings it, so the end is left unclaimed for the page:
+         * claimed here and then kept quiet, the page's tone was refused as already rung and the
+         * end made no sound at all with the app open (Android, 1.4.5).
+         */
+        boolean claimNative(long at, boolean appInFront) {
+            if (appInFront) return false;
+            if (alreadyRang(at, firedFor, byPage)) return false;
+            firedFor = at;
+            byPage = false;
+            return true;
+        }
+
+        /** The page is about to play the end of `at` itself: false when this end already rang. */
+        boolean claimPage(long at) {
+            if (alreadyRang(at, firedFor, true)) return false;
+            if (at > 0) {
+                firedFor = at;
+                byPage = true;
+            }
+            return true;
+        }
+
+        boolean pageRang(long at) {
+            return byPage && alreadyRang(at, firedFor, true);
+        }
+    }
 }

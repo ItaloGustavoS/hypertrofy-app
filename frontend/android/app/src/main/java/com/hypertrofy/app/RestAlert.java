@@ -71,7 +71,8 @@ public final class RestAlert {
     private static final long[] VIBRATE = new long[] {0, 200, 100, 200, 100, 400};
 
     private static AudioTrack current;
-    private static long firedFor;
+    // The end that rang last, and whether the page played it (RestAlertPlugin.tone with its `at`).
+    private static final RestCountdownPlan.EndLedger ledger = new RestCountdownPlan.EndLedger();
 
     private RestAlert() {}
 
@@ -241,16 +242,28 @@ public final class RestAlert {
         new Thread(() -> fire(ctx, intent), "opengym-rest").start();
     }
 
-    /** One alert per end: the countdown and an exact alarm reach the same end in the same instant. */
-    private static synchronized boolean claim(long at) {
-        if (at > 0 && at == firedFor) return false;
-        firedFor = at;
-        return true;
+    /**
+     * One alert per end: the countdown and an exact alarm reach the same end in the same instant,
+     * and the page may have played it on screen already (#1007: a WebView that thawed late chimed
+     * a second time after the alarm). Near enough counts when the page is one of the two. With
+     * the app on screen nothing is claimed here: the page plays that end (see EndLedger).
+     */
+    private static synchronized boolean claim(long at, boolean appInFront) {
+        return ledger.claimNative(at, appInFront);
+    }
+
+    /** The page is about to play the end of `at` itself: false when this end already rang. */
+    static synchronized boolean claimForPage(long at) {
+        return ledger.claimPage(at);
+    }
+
+    private static synchronized boolean pageRang(long at) {
+        return ledger.pageRang(at);
     }
 
     /** Runs off the main thread. Holds the CPU until the tone has finished. */
     public static void fire(Context ctx, Intent intent) {
-        if (!claim(intent.getLongExtra("at", 0))) return;
+        long at = intent.getLongExtra("at", 0);
         PowerManager.WakeLock cpu = null;
         try {
             PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
@@ -258,12 +271,16 @@ public final class RestAlert {
             cpu.acquire(10_000);
         } catch (Exception ignored) { /* tone still attempts without the lock */ }
         try {
-            // The app is on screen: the page has chimed, buzzed and flashed the end itself, and
-            // its bar says Ready. A tone and a banner on top would say it twice. Asking the page
-            // to hush this alarm instead raced it: the page's last tick and this alarm land in
-            // the same few milliseconds, and whichever came first decided.
-            if (RestAlertPlugin.appInFront()) {
-                stopCountdown(ctx);
+            // The app is on screen: the page chimes, buzzes and flashes the end itself, and its
+            // bar says Ready. A tone and a banner on top would say it twice. Asking the page to
+            // hush this alarm instead raced it: the page's last tick and this alarm land in the
+            // same few milliseconds, and whichever came first decided. So this end is not
+            // claimed here, and the page's tone (RestAlertPlugin.tone) still gets to ring it.
+            boolean inFront = RestAlertPlugin.appInFront();
+            if (!claim(at, inFront)) {
+                // In front, or the page rang this end on screen: the card is all that is left.
+                // Otherwise the countdown and the alarm both reached it and the other one rings.
+                if (inFront || pageRang(at)) stopCountdown(ctx);
                 return;
             }
             pokeScreen(ctx);
