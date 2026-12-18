@@ -1,5 +1,6 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "Тренувався того дня, але не натиснув «Почати»?",
   "Do them in today’s order": "У сьогоднішньому порядку",
   "{0}: {1} → {2} sets": "{0}: підходи {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

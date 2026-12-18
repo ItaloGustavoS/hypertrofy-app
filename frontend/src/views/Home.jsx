@@ -29,6 +29,7 @@ import { SeasonDeco } from '../components/Seasonal.jsx'
 import { WrappedHomeCard } from '../components/WrappedEntry.jsx'
 import RecoveryHint from '../components/RecoveryHint.jsx'
 import { ChallengesCard } from '../components/Challenges.jsx'
+import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
 import { lookOnStart } from '../components/WhatsNew.jsx'
 
@@ -263,6 +264,9 @@ export default function Home() {
         <Button size="sm" variant="ghost" icon="target" className="bw-goal" style={{ marginTop: 6, ...(S.targetW ? { color: 'var(--gold-ink)' } : {}) }} onClick={goalSheet}>{S.targetW ? fmtNum(S.targetW) : t('Goal')}</Button>
       </>}
     </div>}
+
+    {/* The measurements you track, last reading and a small line each (components/MeasurementsCard.jsx). */}
+    {on('body') && S.showMeasureCard !== false && <MeasurementsCard S={S} />}
 
     {/* The streak opens its calendar from its text (CardHead open); the weekly-sets line and the
         party banner are buttons of their own beside it, not inside a card that is a button. */}

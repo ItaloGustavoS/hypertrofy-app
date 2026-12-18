@@ -1,5 +1,6 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "วันนั้นฝึกแล้วแต่ไม่ได้กดเริ่ม?",
   "Do them in today’s order": "ทำตามลำดับของวันนี้",
   "{0}: {1} → {2} sets": "{0}: เซ็ต {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

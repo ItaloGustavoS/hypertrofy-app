@@ -1,5 +1,6 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "O gün antrenman yaptın ama başlata hiç basmadın mı?",
   "Do them in today’s order": "Bugünkü sırayla",
   "{0}: {1} → {2} sets": "{0}: setler {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

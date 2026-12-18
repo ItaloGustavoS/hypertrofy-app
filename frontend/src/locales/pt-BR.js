@@ -4,6 +4,7 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "Trained that day and never hit start?": "Treinou nesse dia e não apertou Iniciar?",
   "That routine is gone, so there is nothing to update.": "Essa rotina não existe mais, então não há nada para atualizar.",
   "“{0}” changed on another device meanwhile, so it stays as it is.": "“{0}” mudou enquanto isso em outro dispositivo, então fica como está.",
   "“{0}” is up to date": "“{0}” está atualizada",

@@ -1,5 +1,6 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "Tränade du den dagen men tryckte aldrig på start?",
   "Do them in today’s order": "I dagens ordning",
   "{0}: {1} → {2} sets": "{0}: set {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

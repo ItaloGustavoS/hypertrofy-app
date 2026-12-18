@@ -1,5 +1,6 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "그날 운동했는데 시작을 안 눌렀나요?",
   "Do them in today’s order": "오늘 순서대로",
   "{0}: {1} → {2} sets": "{0}: 세트 {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

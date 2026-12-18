@@ -1,5 +1,6 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "Тренировался в тот день, но не нажал «Старт»?",
   "Do them in today’s order": "В сегодняшнем порядке",
   "{0}: {1} → {2} sets": "{0}: подходы {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

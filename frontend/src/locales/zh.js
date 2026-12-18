@@ -1,5 +1,6 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "那天练了却没点开始？",
   "Do them in today’s order": "按今天的顺序",
   "{0}: {1} → {2} sets": "{0}：组数 {1} → {2}",
   "{0}: {1} → {2}": "{0}：{1} → {2}",

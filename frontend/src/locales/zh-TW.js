@@ -1,4 +1,5 @@
 export default {
+  "Trained that day and never hit start?": "那天練了卻沒按開始？",
   "Do them in today’s order": "照今天的順序",
   "{0}: {1} → {2} sets": "{0}：組數 {1} → {2}",
   "{0}: {1} → {2}": "{0}：{1} → {2}",

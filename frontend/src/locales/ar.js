@@ -1,5 +1,6 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "تمرّنت في ذلك اليوم ولم تضغط ابدأ؟",
   "Do them in today’s order": "بترتيب اليوم",
   "{0}: {1} → {2} sets": "{0}: المجموعات {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

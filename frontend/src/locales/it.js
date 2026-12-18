@@ -1,5 +1,6 @@
 // Italian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "Ti sei allenato quel giorno senza premere Inizia?",
   "Do them in today’s order": "Nell’ordine di oggi",
   "{0}: {1} → {2} sets": "{0}: serie {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

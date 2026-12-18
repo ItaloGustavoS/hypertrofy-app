@@ -1,5 +1,6 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "Aznap edzettél, de nem nyomtál Indítást?",
   "Do them in today’s order": "A mai sorrendben",
   "{0}: {1} → {2} sets": "{0}: sorozatok {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

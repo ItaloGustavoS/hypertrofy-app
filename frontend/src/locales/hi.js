@@ -1,5 +1,6 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "उस दिन ट्रेनिंग की पर स्टार्ट नहीं दबाया?",
   "Do them in today’s order": "आज के क्रम में करें",
   "{0}: {1} → {2} sets": "{0}: सेट {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

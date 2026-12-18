@@ -1,5 +1,6 @@
 // Spanish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "¿Entrenaste ese día y no le diste a empezar?",
   "Do them in today’s order": "Hazlos en el orden de hoy",
   "{0}: {1} → {2} sets": "{0}: series {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",

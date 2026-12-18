@@ -1,5 +1,6 @@
 // German UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Trained that day and never hit start?": "An dem Tag trainiert und nie auf Start gedrückt?",
   "Do them in today’s order": "In der heutigen Reihenfolge",
   "{0}: {1} → {2} sets": "{0}: Sätze {1} → {2}",
   "{0}: {1} → {2}": "{0}: {1} → {2}",
